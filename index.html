@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marga</title>
+  <meta name="description" content="Grid pathfinding and maze generation: BFS, DFS, Dijkstra, A*, greedy and bidirectional search.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Marga</h1>
+    <p>Lay out walls and rough ground, then send a search from the green dot to the red target and see how much of the map it has to cover.</p>
+    <button id="theme" class="ghost" type="button">Dark</button>
+  </header>
+
+  <div class="layout">
+    <aside class="controls" aria-label="Controls">
+      <fieldset>
+        <legend>Search</legend>
+        <label for="algo">Algorithm</label>
+        <select id="algo"></select>
+        <div id="heurField">
+          <label for="heuristic">Heuristic</label>
+          <select id="heuristic"></select>
+        </div>
+        <label class="check"><input type="checkbox" id="diagonal"> Allow diagonal moves</label>
+        <div class="row">
+          <button id="run" type="button" class="primary">Find path</button>
+          <button id="clearPath" type="button">Clear search</button>
+        </div>
+        <label for="speed">Animation speed</label>
+        <input id="speed" type="range" min="1" max="10" value="6">
+        <label class="check"><input type="checkbox" id="instant"> Skip animation</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Draw</legend>
+        <div class="row tools" role="group" aria-label="Brush">
+          <button type="button" data-tool="wall" aria-pressed="true">Walls</button>
+          <button type="button" data-tool="weight" aria-pressed="false">Weights</button>
+          <button type="button" data-tool="erase" aria-pressed="false">Erase</button>
+        </div>
+        <label for="weightValue">Weight cost</label>
+        <select id="weightValue">
+          <option value="2">2</option><option value="3">3</option><option value="5" selected>5</option>
+          <option value="7">7</option><option value="9">9</option>
+        </select>
+        <div class="row">
+          <button id="scatter" type="button">Random walls</button>
+          <button id="scatterWeights" type="button">Random weights</button>
+        </div>
+        <button id="clearAll" type="button">Clear board</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Maze</legend>
+        <label for="maze">Generator</label>
+        <select id="maze"></select>
+        <button id="genMaze" type="button">Generate maze</button>
+        <label for="cellSize">Cell size</label>
+        <select id="cellSize">
+          <option value="18">Small (more cells)</option>
+          <option value="26" selected>Medium</option>
+          <option value="36">Large</option>
+        </select>
+      </fieldset>
+    </aside>
+
+    <main class="board">
+      <canvas id="grid" tabindex="0" role="application"
+        aria-label="Grid. Arrow keys move the cursor, Space paints with the current brush, S places the start, E places the end, F finds a path."
+        aria-describedby="cellInfo"></canvas>
+      <p id="cellInfo" class="sr-only" aria-live="polite"></p>
+
+      <dl class="stats">
+        <div><dt>Cells visited</dt><dd data-stat="visited">–</dd></div>
+        <div><dt>Path length</dt><dd data-stat="length">–</dd></div>
+        <div><dt>Path cost</dt><dd data-stat="cost">–</dd></div>
+        <div><dt>Search time, ms</dt><dd data-stat="ms">–</dd></div>
+      </dl>
+      <p id="verdict" class="verdict" role="status"></p>
+
+      <ul class="legend">
+        <li><i class="sw start"></i>Start (drag it)</li>
+        <li><i class="sw end"></i>End (drag it)</li>
+        <li><i class="sw wall"></i>Wall</li>
+        <li><i class="sw weight"></i>Weighted ground</li>
+        <li><i class="sw frontier"></i>Frontier</li>
+        <li><i class="sw visited"></i>Visited</li>
+        <li><i class="sw visitedB"></i>Visited from the end</li>
+        <li><i class="sw path"></i>Path</li>
+      </ul>
+    </main>
+  </div>
+
+  <script src="pathing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
